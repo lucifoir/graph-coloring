@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Graph Coloring Visualizer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+    <!-- Full-page loading overlay -->
+    <div id="overlay" class="overlay hidden">
+        <div class="overlay-box">
+            <div class="spinner" aria-hidden="true"></div>
+            <div class="overlay-text">Running algorithms… Please wait</div>
+        </div>
+    </div>
+
+    <header class="topbar">
+        <div class="title">Graph Coloring Visualizer</div>
+    </header>
+
+    <main class="app-shell">
+        <aside class="controls">
+            <h2>Setup</h2>
+
+            <label class="field">
+                <span>Node count</span>
+                <input id="nodeCount" type="number" min="2" max="20" value="5" />
+            </label>
+
+            <label class="field">
+                <span>Max colors (k)</span>
+                <input id="colorCount" type="number" min="2" max="20" value="3" />
+            </label>
+
+            <div class="btn-row">
+                <button id="generateBtn" class="primary-btn">Generate Graph</button>
+                <button id="randomBtn" class="secondary-btn">Random</button>
+            </div>
+
+            <details id="connectionsPanel">
+                <summary>Edit Connections</summary>
+                <div id="connectionsContainer"></div>
+            </details>
+
+            <div class="btn-row">
+                <button id="runBtn" class="primary-btn">Run</button>
+                <button id="resetBtn" class="ghost-btn">Reset</button>
+            </div>
+
+            <div id="alertBox" class="alert hidden"></div>
+
+            <h3>Legend</h3>
+            <div id="colorLegend" class="legend"></div>
+
+            <h3>Time Summary</h3>
+            <div id="timeSummary" class="time-summary"></div>
+        </aside>
+
+        <section class="visual-panel">
+            <div id="graphContainer">
+                <svg id="graph" width="100%" height="100%"></svg>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <small>Toggle edges in “Edit Connections”. Reduce k to test impossible cases.</small>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
